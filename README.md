@@ -1,8 +1,13 @@
-# 루미나 정령학교 퐁 스토리북
+# Lumina Spirit School — Pong Storybook
 
-퐁의 12편 이야기를 읽는 독립 HTML 스토리북입니다.
+A standalone HTML storybook featuring twelve chapters about Pong.
 
-- `index.html`을 열어 실행합니다.
-- GitHub Pages에서는 저장소 루트의 `index.html`을 게시할 수 있습니다.
-- 글꼴은 Google Fonts를 선택적으로 불러옵니다. 오프라인에서는 시스템 글꼴을 사용합니다.
-- 통합 게임의 최신 이야기 데이터는 별도 프로젝트 `../game/js/story.js`에 있습니다. 이 스토리북은 보관된 독립 HTML을 복사한 버전입니다.
+## Run locally
+
+Open `index.html` in a browser. The page uses Google Fonts when available and falls back to system fonts offline.
+
+## Publish with GitHub Pages
+
+In the repository settings, enable Pages from the `main` branch and the root directory.
+
+The interactive card game is maintained separately in [lumischool_game](https://github.com/starful/lumischool_game).
