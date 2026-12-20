@@ -1,6 +1,12 @@
 # Lumina Spirit School — Pong Storybook
 
-A standalone HTML storybook featuring twelve chapters about Pong.
+Standalone HTML storybooks featuring twelve illustrated chapters each.
+
+- [Pong](index.html)
+- [Hwiri](hwiri.html)
+- [Mungge](mungge.html)
+
+Illustrations for Hwiri and Mungge are in `assets/story/`. Their narrated representative videos are in `videos/`. Narration uses macOS Korean synthetic voice Yuna.
 
 ## Run locally
 
