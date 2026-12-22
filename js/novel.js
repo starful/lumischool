@@ -36,6 +36,12 @@
     resume.href = '#' + id
     resume.hidden = false
   }
+  // 원고를 새로 바꾼 뒤에는 이전 글에서 읽던 위치를 쓰지 않는다.
+  if (settings.edition !== 2) {
+    settings.edition = 2
+    delete settings.position
+    save()
+  }
   bookmark(settings.position)
   // 본문 중 화면 위쪽에서 읽고 있는 문단을 찾는다.
   function current() {

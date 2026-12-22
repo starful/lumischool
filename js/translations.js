@@ -5,7 +5,7 @@ window.LuminaCopy = {
   "열한 번째 출석": ["The Eleventh Answer", "十一番目の返事", "第十一个应答"],
   "열한 번째 출석 · 루미나 정령학교": ["The Eleventh Answer · Lumina Spirit School", "十一番目の返事 · ルミナ精霊学校", "第十一个应答 · 露米娜精灵学校"],
   "한국어 원문": ["Korean text", "韓国語原文", "韩语原文"],
-  "열 명의 이름을 불렀는데, 대답은 열한 번 들렸다.": ["Ten names were called. Eleven voices answered.", "十人の名前を呼んだのに、返事は十一回聞こえた。", "点了十个名字，却听到了十一声回答。"],
+  "내 이름이 불렸는데, 누가 나 대신 대답했다.": ["They called my name. Someone else answered.", "名前を呼ばれた。けれど、答えたのは私ではなかった。", "点到了我的名字，却有人替我应了一声。"],
   "소설 읽기 →": ["Read the novel →", "小説を読む →", "阅读小说 →"],
   "처음부터 읽기": ["Start reading", "最初から読む", "从头阅读"],
   "이어 읽기": ["Continue reading", "続きから読む", "继续阅读"],
