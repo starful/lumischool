@@ -8,6 +8,8 @@ storyboard/
 
 tools/
 README.md
+AGENTS.md
+CLAUDE.md
 *.log
 .env
 .env.*

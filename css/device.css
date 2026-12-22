@@ -232,3 +232,9 @@ dialog {max-height:calc(100dvh - 24px);overscroll-behavior:contain}
 @media (prefers-reduced-motion:reduce) {
   header,.mapbar,header .headMenu,.dots button::before {transition:none!important}
 }
+
+/* Localized school wordmarks */
+html[lang] header .logo img.schoolMark {display:block;width:auto;height:68px;border-radius:6px}
+@media(max-width:1024px),(max-height:500px) {
+  html[lang] header .logo img.schoolMark {height:46px}
+}

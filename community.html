@@ -2,6 +2,20 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
+    <!-- Google Tag Manager · 공개 홈페이지 전용 -->
+    <script>
+      if (['https://lumischool.net', 'https://www.lumischool.net'].includes(location.origin)
+          && !location.pathname.startsWith('/storyboard/')) {
+        window.dataLayer = window.dataLayer || []
+        window.gtag = function () { window.dataLayer.push(arguments) }
+        window.gtag('js', new Date())
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' })
+        const tag = document.createElement('script')
+        tag.async = true
+        tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PR3FW8HR'
+        document.head.appendChild(tag)
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>커뮤니티 · 루미나 정령학교</title>
 
@@ -11,10 +25,14 @@
     <link rel="stylesheet" href="css/language.css" />
     <script defer src="js/translations.js?v=vol1"></script>
     <script defer src="js/language.js"></script>
-    <script defer src="js/site.js?v=hide-play"></script>
+    <script defer src="js/site.js?v=school-logo-2"></script>
     <script defer src="js/posts.js?v=school"></script>
     <script defer src="js/board.js?v=language"></script>
-    <link rel="stylesheet" href="css/device.css?v=mapbar-1" />
+    <link rel="stylesheet" href="css/device.css?v=school-logo-2" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/lumina-bell-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/lumina-bell-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/lumina-bell-48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/lumina-bell-180.png" />
   </head>
   <body data-section="community">
     <header></header>

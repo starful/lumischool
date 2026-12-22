@@ -10,10 +10,6 @@ window.Lumina = (() => {
     fanart: '팬아트',
   }
   const spirits = { pong: '퐁', hwiri: '휘리', mungge: '뭉게' }
-  // 게임은 개발 중이며 스팀 출시 전이다. 공개 홈페이지에서는 게임 시작 버튼을 숨긴다.
-  // 로컬에서 열 때만 버튼을 보이고 로컬 게임으로 연결한다.
-  const localGame = ['localhost', '127.0.0.1', ''].includes(location.hostname)
-  const gameUrl = 'http://localhost:8000/'
   const section = document.body.dataset.section
   const page = location.pathname.split('/').pop() || 'index.html'
   const $ = (selector) => document.querySelector(selector)
@@ -39,7 +35,7 @@ window.Lumina = (() => {
   function mountHeader() {
     const header = $('header')
     header.innerHTML = `<div class="wrap bar">
-<a class="logo" href="./"><img src="assets/pong.webp" alt="">루미나 정령학교</a>
+<a class="logo" href="./"><img class="schoolMark" src="assets/lumina-school.png" alt="루미나 정령학교"></a>
 <div class="headMenu"><nav id="mainNav" aria-label="주 메뉴"></nav>
 <label class="languageBox">
 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
@@ -49,10 +45,30 @@ window.Lumina = (() => {
 <option value="ja" lang="ja">日本語</option>
 <option value="zh-CN" lang="zh-CN">简体中文</option>
 </select></label></div>
-<a class="btn play" href="${gameUrl}"${localGame ? '' : ' hidden'}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 5h8q4 0 5 6l1 6q0 5-6-1H8q-6 6-6 1l1-6q1-6 5-6Z M6 11h4M8 9v4m7-1h.2m2-2h.2"/></svg>게임 시작</a>
 <button type="button" class="menuSwitch" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mainNav">☰</button></div>`
+    const logo = header.querySelector('.schoolMark')
+    const logos = {
+      ko: ['assets/lumina-school.png', '루미나 정령학교'],
+      en: ['assets/lumina-school-en.png', 'Lumina Spirit School'],
+      ja: ['assets/lumina-school-ja.png', 'ルミナ精霊学校'],
+      'zh-CN': ['assets/lumina-school-zh-CN.png', '露米娜精灵学校'],
+    }
+    function updateLogo() {
+      const [src, name] = logos[document.documentElement.lang] || logos.ko
+      if (logo.getAttribute('src') !== src) logo.src = src
+      logo.alt = name
+    }
+    updateLogo()
+    document.addEventListener('lumina:language', updateLogo)
     const nav = $('#mainNav')
     navigation(nav, menu, section)
+    // 작업실을 제공하는 로컬 서버에서만 개발 메뉴를 노출한다.
+    if (['127.0.0.1:8001', 'localhost:8001'].includes(location.host)) {
+      const resources = link('개발자용자료', 'storyboard/index.html')
+      resources.setAttribute('translate', 'no')
+      if (section === 'resources') resources.setAttribute('aria-current', 'page')
+      nav.append(resources)
+    }
     const toggle = $('.menuSwitch')
     function setOpen(open) {
       toggle.setAttribute('aria-expanded', String(open))
@@ -74,10 +90,6 @@ window.Lumina = (() => {
     })
     matchMedia('(max-width: 760px), (max-height: 500px) and (pointer: coarse)').addEventListener?.('change', () => setOpen(false))
     followScroll(header)
-    document.querySelectorAll('a.play').forEach((a) => {
-      a.href = gameUrl
-      a.hidden = !localGame
-    })
     const shelf = $('.shelf div')
     if (shelf) navigation(shelf, spirits, page.replace('.html', ''))
   }
