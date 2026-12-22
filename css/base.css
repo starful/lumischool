@@ -1,0 +1,259 @@
+/* 공통 글꼴, 메뉴, 버튼, 대화상자와 작성자 표시 */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7f8f3;
+  color: #203d35;
+  font:
+    16px/1.5 'Apple SD Gothic Neo',
+    'Malgun Gothic',
+    sans-serif;
+  word-break: keep-all;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+button:hover,
+a:hover {
+  color: #138361;
+}
+.wrap {
+  width: min(1140px, 92%);
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #e6ebe4;
+}
+.bar,
+.row,
+.logo,
+nav,
+.btn,
+footer {
+  display: flex;
+  align-items: center;
+}
+.bar,
+.row,
+footer {
+  justify-content: space-between;
+}
+.bar {
+  height: 78px;
+}
+.logo {
+  gap: 9px;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+.logo img {
+  width: 47px;
+}
+nav {
+  gap: 28px;
+  font-weight: 700;
+}
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 10px 21px;
+  border-radius: 13px;
+  background: #18614e;
+  color: white;
+}
+.btn:hover {
+  background: #114536;
+  color: white;
+}
+h1 {
+  font-size: clamp(36px, 4.4vw, 62px);
+  letter-spacing: -0.06em;
+  line-height: 1.2;
+  margin: 13px 0 6px;
+  font-weight: 900;
+}
+.panel,
+dialog {
+  background: white;
+  border: 1px solid #e1e6dc;
+  border-radius: 22px;
+  box-shadow: 0 4px 12px #23362705;
+  overflow: hidden;
+}
+.panel {
+  padding: 24px 28px;
+}
+h2 {
+  font-size: 24px;
+  letter-spacing: -1px;
+  margin: 0;
+}
+em {
+  font: bold 13px/1.6 sans-serif;
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: #eef1fa;
+  color: #495b97;
+}
+[data-tag='공략'],
+[data-tag='자연'] {
+  background: #e6f4e8;
+  color: #337346;
+}
+[data-tag='공지'],
+[data-tag='불'] {
+  background: #ffefe0;
+  color: #ad501e;
+}
+small {
+  display: block;
+  margin-top: 12px;
+  color: #687972;
+}
+section {
+  scroll-margin: 20px;
+}
+footer {
+  padding: 36px 0;
+  color: #607568;
+}
+dialog {
+  color: inherit;
+  width: min(480px, 93%);
+  padding: 32px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #10281fb0;
+}
+#close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+}
+dialog img {
+  display: block;
+  max-height: 40vh;
+  max-width: 100%;
+  margin: 0 auto 16px;
+  border-radius: 14px;
+}
+dialog h2 {
+  margin: 12px 0;
+}
+dialog p {
+  white-space: pre-wrap;
+}
+label:not([hidden]) {
+  display: block;
+  margin: 12px 0;
+}
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  border: 1px solid #bacdc5;
+  border-radius: 9px;
+  padding: 10px;
+}
+@media (max-width: 850px) {
+  nav {
+    gap: 18px;
+  }
+  .copy p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 760px) {
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+  .logo {
+    font-size: 18px;
+  }
+  .logo img {
+    width: 37px;
+  }
+  .play {
+    padding: 8px 13px;
+    font-size: 14px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+    padding: 14px 0 2px;
+    font-size: 15px;
+  }
+  .panel {
+    padding: 18px;
+  }
+  h2 {
+    font-size: 21px;
+  }
+}
+#close {
+  background: #eef4ef;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+}
+.byline {
+  font-size: 14px;
+  color: #526b62;
+}
+.byline,
+.adjacent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.byline {
+  padding-bottom: 19px;
+  border-bottom: 1px solid #dfe7e1;
+}
+@media (max-width: 620px) {
+  .byline {
+    font-size: 13px;
+  }
+}
+.menuSwitch {
+  display: none;
+}
+header #mainNav {
+  gap: clamp(12px, 1.8vw, 27px);
+  font-size: 15px;
+  white-space: nowrap;
+}
+header #mainNav [aria-current] {
+  color: #14664e;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}

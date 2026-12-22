@@ -1,0 +1,47 @@
+body[data-section="novel"] {
+  --paper:#fbf9f3; --ink:#243b39; --rule:#dddace; --accent:#97611b;
+  background:var(--paper);
+}
+body.bookDark {--paper:#132631;--ink:#efe8da;--rule:#35505c;--accent:#ffda95}
+body.bookDark[data-section] {background:var(--paper)}
+main,.bookEnd,footer {color:var(--ink)}
+main a:not(.btn):hover,main button:hover {color:var(--accent)}
+.bookIntro {display:flex;justify-content:center;align-items:center;gap:7%;padding:64px 0}
+.bookIntro img {width:min(30%,240px);height:auto;box-shadow:0 16px 36px #102c4238}
+.bookIntro small {font-weight:bold;color:var(--accent)}
+.bookIntro h1 {font-family:AppleMyungjo,serif;font-weight:600}
+.bookIntro p {font-size:18px;margin:22px 0 30px}
+#resume:not([hidden]) {display:inline-block;margin:14px;text-decoration:underline}
+#contents {max-width:820px;margin-bottom:52px}
+#contents ol {list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 5%}
+#contents a {display:block;padding:12px 0;border-bottom:1px solid var(--rule)}
+.bookTools {
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:center;
+  align-items:center;border-block:1px solid var(--rule);padding:6px;gap:6px;
+}
+.bookTools select,.bookTools button {color:inherit;background:var(--paper);border:1px solid var(--rule);border-radius:10px;height:42px;cursor:pointer}
+.bookTools select {min-width:0;width:min(50vw,425px);padding:0 8px}
+.bookTools button {width:44px;font-weight:bold}
+#night {font-size:23px}
+#novel {
+  font:19px/2 AppleMyungjo,'Nanum Myeongjo',serif;
+  color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;
+  width:min(89%,34em);margin:auto;
+}
+#novel section,#novel p,#contents {scroll-margin-top:74px}
+#novel section {padding-top:2em}
+#novel h2 {font:600 1.45em/1.5 AppleMyungjo,serif;text-align:center;margin:1.5em 0 2em;letter-spacing:-.03em}
+#novel p {font:inherit;color:inherit;margin:.3em 0;text-indent:1em}
+#novel h2+p,.pause+p {text-indent:0}
+.pause,.bookEnd {text-align:center;color:var(--accent);margin:2.5em 0}
+@media(max-width:650px){
+  .bookIntro {text-align:center;flex-direction:column;gap:24px;padding:38px 0}
+  .bookIntro img {width:140px}
+  #contents ol {grid-template-columns:1fr}
+  .bookTools select {flex:1}
+}
+@media print {
+  header,.bookTools,footer,.bookEnd,.bookIntro a {display:none!important}
+  #novel section {break-before:page}
+  #novel p,#novel h2 {color:black}
+}

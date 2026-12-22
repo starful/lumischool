@@ -1,0 +1,581 @@
+/* 게임 수업 목차와 본문 */
+.mapbar {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: #f7f8f3fa;
+  justify-content: space-between;
+  padding: 14px 0;
+  gap: 8px;
+  border-bottom: 1px solid #d8e1d8;
+}
+.mapbar a {
+  padding: 8px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.mapbar a:hover,
+.mapbar a:focus-visible {
+  background: #d6ecdf;
+}
+.lesson,
+#start {
+  scroll-margin-top: 90px;
+}
+.lesson {
+  margin: 72px 0;
+}
+.lesson > b,
+.keepsake b,
+.lab b {
+  font-size: 14px;
+  color: #137054;
+}
+.lesson > h2,
+.keepsake h2 {
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.3;
+  letter-spacing: -0.05em;
+  margin: 10px 0 16px;
+}
+.lesson > p,
+.introText {
+  max-width: 780px;
+  line-height: 1.9;
+  color: #405e54;
+  font-size: 17px;
+}
+.desktop img {
+  width: 100%;
+  display: block;
+  border-radius: 24px;
+  margin: 26px 0;
+  max-height: 520px;
+  object-fit: cover;
+}
+.lesson .tour {
+  margin: 28px 0 0;
+}
+.lesson .duel {
+  margin: 32px 0;
+}
+.lesson > .duel + h3 {
+  font-size: 25px;
+  margin-bottom: 0;
+}
+.leaves,
+.bookmarks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin: 26px 0 38px;
+}
+.leaves > div {
+  border-top: 1px solid #cddbd2;
+  padding: 20px 0 0;
+}
+.leaves img {
+  width: 100%;
+  height: 180px;
+  display: block;
+  object-fit: contain;
+  margin: 0 0 18px;
+}
+.leaves h3,
+.souvenir h3,
+.sample h3,
+.lab h3 {
+  font-size: 21px;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+  margin: 6px 0 12px;
+}
+.leaves p,
+.souvenir p,
+.lab p {
+  line-height: 1.85;
+  color: #435950;
+  margin: 0;
+}
+.bookmarks img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  border-radius: 18px;
+  margin-bottom: 12px;
+}
+.bookmarks a:hover img {
+  filter: brightness(1.06);
+}
+#raids .tour:nth-of-type(even) article {
+  flex-direction: row-reverse;
+}
+.lab,
+.sample,
+.souvenir {
+  border-radius: 24px;
+  padding: 4%;
+}
+.lab,
+.souvenir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #e4f1e9;
+}
+.lab label {
+  display: inline-block;
+  margin: 15px 14px 0 0;
+  font-weight: bold;
+}
+.lab select {
+  background: white;
+  padding: 10px;
+  color: #20463a;
+  border-radius: 10px;
+}
+.lab output {
+  background: white;
+  padding: 24px;
+  text-align: center;
+  border-radius: 20px;
+  min-width: 34%;
+}
+.lab strong {
+  display: block;
+  font-size: 48px;
+  color: #18614e;
+}
+.sample {
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(ellipse at top, #246b57, #102f2a);
+}
+.sample b {
+  color: #ffe2a7;
+}
+.sample h3 {
+  font-size: clamp(23px, 3vw, 32px);
+}
+.sample p {
+  color: #d5ece3;
+}
+.sample div {
+  display: flex;
+  gap: 2%;
+  justify-content: center;
+  margin: 30px auto;
+  max-width: 900px;
+}
+.sample div button {
+  width: 18%;
+  aspect-ratio: 0.68;
+  background: #285348;
+  border: 3px solid #ffeabd;
+  outline: 1px solid #ecce8f;
+  outline-offset: -8px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.sample div button:hover {
+  translate: 0 -4px;
+}
+.sample span:first-child {
+  color: #f4d48c;
+  font-size: 36px;
+}
+.sample div button:disabled {
+  background: #fff4dc;
+  color: #674622;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: default;
+}
+.sample img {
+  width: 90%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+}
+.sample .btn {
+  margin-left: 15px;
+  background: #ffe6ab;
+  color: #163a31;
+}
+/* 정령 소개와 개별 이야기에서 같은 정령 정보를 표시한다. */
+.scene {
+  flex-wrap: wrap;
+}
+.scene .keepsake {
+  flex-basis: 100%;
+  width: 100%;
+  padding: 4%;
+  background: #ffffffb5;
+}
+.keepsake {
+  margin: 36px 0;
+}
+.scene .keepsake {
+  margin: 0;
+}
+.keepsake .souvenir {
+  background: #e3eee66e;
+  margin-bottom: 42px;
+  justify-content: flex-start;
+}
+.souvenir img {
+  width: 18%;
+  max-height: 155px;
+  object-fit: contain;
+}
+.keepsake .leaves img {
+  height: 215px;
+}
+.keepsake .leaves p {
+  margin: 0;
+}
+@media (max-width: 920px) {
+  .mapbar {
+    overflow: auto;
+    justify-content: flex-start;
+    font-size: 14px;
+  }
+  .mapbar a {
+    padding: 6px 10px;
+  }
+  .lab {
+    display: grid;
+  }
+  .scene .keepsake {
+    flex-basis: auto;
+  }
+  #raids .tour:nth-of-type(even) article {
+    flex-direction: column;
+  }
+  .leaves,
+  .bookmarks {
+    gap: 18px;
+  }
+}
+@media (max-width: 700px) {
+  .leaves {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .lesson {
+    margin: 40px 0;
+  }
+  .leaves img,
+  .keepsake .leaves img {
+    width: 36%;
+    float: right;
+    height: 135px;
+    margin: 0 0 8px 12px;
+  }
+  .leaves h3 {
+    font-size: 19px;
+  }
+  .leaves p,
+  .introText,
+  .lesson > p,
+  .souvenir p {
+    font-size: 15px;
+  }
+  .scene .keepsake {
+    padding: 7%;
+  }
+  .souvenir {
+    display: block;
+    padding: 18px;
+  }
+  .souvenir img {
+    float: right;
+    width: 28%;
+  }
+  .sample div {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sample div button {
+    width: 30%;
+  }
+  .sample div button:disabled {
+    font-size: 11px;
+  }
+  .sample p {
+    font-size: 14px;
+  }
+  .sample img {
+    width: 78%;
+  }
+  .bookmarks {
+    gap: 8px;
+    font-size: 13px;
+  }
+  .bookmarks img {
+    aspect-ratio: 0.9;
+  }
+  .lab output {
+    padding: 14px;
+  }
+}
+.shortcut {
+  display: inline-block;
+  color: #18614e;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 10px 8px;
+}
+#compare,
+#friends {
+  scroll-margin-top: 16px;
+}
+@media (max-width: 700px) {
+  .mapbar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    text-align: center;
+    padding: 6px 0;
+  }
+  .mapbar a {
+    padding: 5px 0;
+    font-size: 13px;
+  }
+}
+
+/* 게임 단원은 제목 띠로, 단원 안의 작은 주제는 구분선으로 나눈다. */
+.mapbar {
+  background: #f7f8f3;
+  gap: 2px;
+}
+.mapbar a[aria-current] {
+  color: white;
+  background: #185841;
+}
+.lesson,
+.part {
+  --inset: clamp(20px, 3.4vw, 46px);
+  background: white;
+  border: 1px solid #d7e1d9;
+  border-radius: 24px;
+  padding: 0 var(--inset) var(--inset);
+  margin: 38px 0;
+  overflow: hidden;
+}
+.lesson > :last-child,
+.part > :last-child {
+  margin-bottom: 0;
+}
+.chapterHead {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 30px var(--inset);
+  margin: 0 calc(-1 * var(--inset)) 28px;
+  background: linear-gradient(105deg, #103d35, #246451);
+  color: white;
+}
+.chapterHead span {
+  font:
+    normal 58px/1 Georgia,
+    serif;
+  color: #ffe2a5;
+  padding-right: 24px;
+  border-right: 1px solid #ffffff52;
+}
+.chapterHead b {
+  font-size: 15px;
+  color: #ffe2a5;
+}
+.chapterHead h2,
+.part h2 {
+  font-size: clamp(23px, 2.55vw, 32px);
+  line-height: 1.32;
+  letter-spacing: -0.05em;
+  margin: 4px 0 0;
+}
+.lesson > p {
+  max-width: 870px;
+}
+.lesson .tour article {
+  background: #f6f8f5;
+}
+.lesson .subhead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 46px 0 0;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+.subhead:after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: #cddbd2;
+}
+.subhead span {
+  color: #187055;
+  font-size: 18px;
+}
+#raids .tour {
+  margin-top: 18px;
+}
+#raids > p:last-child {
+  padding: 18px 24px;
+  max-width: none;
+  background: #f0f5ee;
+  border-radius: 14px;
+  font-size: 15px;
+}
+.lesson .lab {
+  margin-top: 26px;
+}
+.lesson .leaves,
+.part .leaves {
+  gap: 0;
+}
+.lesson .leaves > div,
+.part .leaves > div {
+  border: none;
+  padding: 0 24px;
+}
+:is(.lesson, .part) .leaves > div + div {
+  border-left: 1px solid #dbe4de;
+}
+:is(.lesson, .part) .leaves > div:first-child {
+  padding-left: 0;
+}
+:is(.lesson, .part) .leaves > div:last-child {
+  padding-right: 0;
+}
+.leaves h3 {
+  font-size: 20px;
+}
+.leaves p {
+  font-size: 15px;
+}
+.lesson > .tour + .leaves,
+.lesson > .desktop + .leaves {
+  margin-top: 34px;
+}
+/* 정령의 일상, 대결 카드, 모험을 각각 독립적인 영역으로 표시한다. */
+.scene .keepsake {
+  background: #f7f8f3;
+  padding: 0;
+}
+.scene {
+  border: 0;
+}
+.scene > img {
+  border-radius: 24px 0 0 24px;
+}
+.scene > div:first-of-type {
+  border-radius: 0 24px 24px 0;
+}
+.part {
+  padding-top: var(--inset);
+  margin: 26px 0 0;
+}
+.part .partLabel {
+  display: inline-block;
+  color: white;
+  background: #1a5e4a;
+  border-radius: 8px;
+  font-size: 15px;
+  padding: 6px 13px;
+  margin-right: 10px;
+}
+.part:nth-child(2) .partLabel {
+  background: #835532;
+}
+.part:nth-child(3) .partLabel {
+  background: #435e8e;
+}
+.part h2 {
+  margin: 14px 0 0;
+}
+.part .souvenir {
+  margin-bottom: 0;
+}
+.part .leaves {
+  margin-top: 28px;
+}
+.part:nth-child(2) .leaves img {
+  border-radius: 14px;
+  background: #f6f7f3;
+  padding: 12px;
+}
+#compare {
+  padding-top: 32px;
+  border-top: 2px solid #cddbd2;
+}
+@media (max-width: 920px) {
+  .mapbar {
+    overflow: visible;
+    justify-content: space-between;
+  }
+  .mapbar a {
+    padding: 7px 8px;
+  }
+  .scene > img {
+    border-radius: 0;
+  }
+  :is(.lesson, .part) .leaves > div {
+    padding: 0 14px;
+  }
+}
+@media (max-width: 700px) {
+  .chapterHead {
+    padding: 21px var(--inset);
+    gap: 13px;
+    margin-bottom: 20px;
+  }
+  .chapterHead span {
+    font-size: 34px;
+    padding-right: 13px;
+  }
+  .chapterHead b {
+    font-size: 13px;
+  }
+  .chapterHead h2,
+  .part h2 {
+    font-size: 21px;
+  }
+  .lesson,
+  .part {
+    margin: 24px 0 0;
+    border-radius: 18px;
+  }
+  :is(.lesson, .part) .leaves > div {
+    padding: 0;
+  }
+  :is(.lesson, .part) .leaves > div + div {
+    border: 0;
+    border-top: 1px solid #dbe4de;
+    margin-top: 18px;
+    padding-top: 18px;
+  }
+  .part .partLabel {
+    font-size: 13px;
+    padding: 5px 8px;
+  }
+  .part > b {
+    display: block;
+    margin-top: 10px;
+  }
+  .mapbar a {
+    padding: 5px 0;
+  }
+  .lesson .subhead {
+    font-size: 20px;
+  }
+  .lesson .duel .btn {
+    white-space: normal;
+  }
+}

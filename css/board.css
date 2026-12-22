@@ -1,0 +1,306 @@
+/* 게시글 상세, 목록과 검색. 모바일은 한 행을 두 줄로 표시한다. */
+.press {
+  max-width: 920px;
+  padding: 28px 0 56px;
+}
+.press article {
+  background: white;
+  border-block: 1px solid #c7d8cf;
+  padding: 30px clamp(18px, 4vw, 46px) 0;
+}
+.copytext {
+  padding: 24px 0 32px;
+  font-size: 17px;
+  line-height: 1.85;
+}
+.copytext p {
+  margin: 0 0 14px;
+}
+.copytext h2 {
+  font-size: 19px;
+  margin: 26px 0 6px;
+}
+.copytext ul {
+  padding-left: 22px;
+  margin: 6px 0 18px;
+}
+.copytext li {
+  margin: 6px 0;
+}
+.copytext li::marker {
+  color: #388263;
+}
+.copytext a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #14654e;
+  font-weight: 600;
+}
+.adjacent {
+  border-top: 1px solid #dfe7e1;
+  padding: 18px 0;
+  gap: 18px;
+  flex-wrap: nowrap;
+}
+.adjacent strong {
+  flex: 1;
+}
+.backList {
+  text-align: center;
+  margin-top: 24px;
+}
+@media (max-width: 620px) {
+  .adjacent span {
+    font-size: 13px;
+  }
+  .copytext {
+    font-size: 16px;
+    word-break: normal;
+  }
+  .adjacent {
+    gap: 10px;
+    font-size: 14px;
+  }
+}
+.adjacent span {
+  font-size: 14px;
+  color: #526b62;
+}
+.forum {
+  max-width: 1060px;
+}
+.forum h1 {
+  font-size: clamp(30px, 4vw, 42px);
+  margin: 42px 0 18px;
+}
+.forumTabs,
+.listTools,
+.pager,
+.findPost,
+.frontBoard .row > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.forumTabs {
+  border-bottom: 1px solid #d7e3db;
+  gap: 6px;
+}
+.forumTabs a {
+  padding: 12px 18px;
+  border-bottom: 3px solid transparent;
+  font-weight: bold;
+  color: #586b62;
+}
+.forumTabs [aria-current] {
+  border-color: #18614e;
+  color: #18614e;
+}
+.forum .press {
+  max-width: none;
+  padding: 24px 0 0;
+}
+.forum .press:empty {
+  display: none;
+}
+.subject {
+  font-size: clamp(23px, 3vw, 32px);
+  line-height: 1.4;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+.userText p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.userText img {
+  display: block;
+  max-width: 100%;
+  margin: auto;
+}
+.userText button {
+  display: block;
+  margin: 20px 0 0 auto;
+  color: #994331;
+}
+.adjacent strong {
+  overflow-wrap: anywhere;
+}
+#listing {
+  margin: 32px 0;
+}
+.listTools {
+  margin-bottom: 14px;
+}
+.listTools h2 {
+  font-size: 20px;
+}
+.listTools small {
+  margin: 0;
+}
+.listTools button {
+  margin-left: auto;
+}
+.postTable {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: white;
+  border-top: 2px solid #356958;
+  font-size: 15px;
+}
+.postTable th,
+.postTable td {
+  padding: 15px 6px;
+  text-align: center;
+  border-bottom: 1px solid #dfe7df;
+}
+.postTable th {
+  color: #536b60;
+  background: #eff4ef;
+  font-size: 14px;
+}
+.postTable :is(th, td):nth-child(1),
+.postTable :is(th, td):nth-child(6) {
+  width: 70px;
+}
+.postTable :is(th, td):nth-child(2) {
+  width: 98px;
+}
+.postTable :is(th, td):nth-child(4),
+.postTable :is(th, td):nth-child(5) {
+  width: 126px;
+}
+.postTable :is(th, td):nth-child(3) {
+  text-align: left;
+  padding-left: 18px;
+}
+.postTable td {
+  color: #60716a;
+  font-size: 14px;
+}
+.postTable a {
+  display: block;
+  font-size: 16px;
+  color: #203d35;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.postTable a:hover {
+  text-decoration: underline;
+  color: #18614e;
+}
+.postTable .pinned {
+  background: #fffbf2;
+}
+.pinned td:first-child {
+  color: #a74a10;
+  font-weight: bold;
+}
+.postTable .current {
+  background: #e7f4ea;
+}
+.current td:first-child {
+  color: #18614e;
+  font-weight: bold;
+}
+.pager,
+.findPost {
+  justify-content: center;
+  margin: 22px 0;
+  flex-wrap: wrap;
+}
+.pager a {
+  min-width: 34px;
+  text-align: center;
+  padding: 5px;
+  border-radius: 9px;
+}
+.pager [aria-current] {
+  background: #18614e;
+  color: white;
+}
+.findPost input {
+  width: min(340px, 58%);
+  padding: 10px 14px;
+  background: white;
+}
+.findPost .btn {
+  padding: 11px 18px;
+}
+.findPost a,
+.emptyList a {
+  color: #18614e;
+  text-decoration: underline;
+}
+.emptyList {
+  text-align: center;
+  padding: 44px 0;
+  border-block: 1px solid #cedbd3;
+}
+.frontBoard .row {
+  margin-bottom: 16px;
+}
+.frontBoard .row > div {
+  font-size: 15px;
+  font-weight: bold;
+  color: #18614e;
+}
+.frontBoard .btn {
+  padding: 7px 12px;
+}
+@media (max-width: 800px) {
+  .postTable,
+  .postTable tbody {
+    display: block;
+  }
+  .postTable thead,
+  .postTable td:first-child,
+  .postTable td:last-child {
+    display: none;
+  }
+  .postTable tr {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px 10px;
+    padding: 15px 12px;
+    border-bottom: 1px solid #dfe7df;
+    align-items: center;
+  }
+  .postTable tr td:nth-child(n) {
+    border: 0;
+    width: auto;
+    text-align: left;
+    padding: 0;
+    font-size: 12px;
+  }
+  .postTable td:nth-child(3) {
+    grid-column: 1/-1;
+    grid-row: 2;
+    min-width: 0;
+  }
+  .postTable .current {
+    box-shadow: inset 4px 0 #18614e;
+  }
+  .postTable .pinned em:before {
+    content: '고정 · ';
+  }
+  .postTable a {
+    font-size: 15px;
+  }
+  .forumTabs {
+    gap: 0;
+    justify-content: flex-start;
+  }
+  .forumTabs a {
+    padding: 10px clamp(7px, 2.3vw, 16px);
+    font-size: 14px;
+  }
+  .findPost {
+    gap: 8px;
+  }
+  .findPost input {
+    min-width: 0;
+    flex: 1;
+  }
+}

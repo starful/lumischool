@@ -1,0 +1,155 @@
+.sortLine,
+.sortLine label,
+.statPanel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.sortLine label {
+  margin: 0;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.sortLine select {
+  background: #fff;
+  width: auto;
+  cursor: pointer;
+}
+.scaleHint {
+  color: #52665c;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.profile .watchNow,
+.readStory {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  padding: 12px 4px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 15px;
+}
+.watchNow {
+  background: var(--tone);
+  color: white;
+}
+.watchNow:hover {
+  filter: brightness(0.88);
+  color: white;
+}
+.readStory {
+  color: var(--tone);
+  background: #ffffffbd;
+  border: 1px solid #203d351c;
+}
+.readStory:hover {
+  background: white;
+}
+.radar {
+  margin: 16px auto;
+  max-width: 365px;
+  width: 100%;
+  color: var(--tone);
+}
+.radar svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.radar line,
+.radar .ring {
+  stroke: currentColor;
+  stroke-opacity: 0.25;
+  fill: none;
+}
+.radar .ring:first-child {
+  fill: white;
+  fill-opacity: 0.65;
+}
+.radar .area {
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linejoin: round;
+  fill: currentColor;
+  fill-opacity: 0.24;
+}
+.radar circle {
+  fill: currentColor;
+  stroke: white;
+  stroke-width: 1.5;
+}
+.radar text {
+  text-anchor: middle;
+  font-size: 15px;
+  font-weight: 600;
+  fill: #354a43;
+}
+.radar .number {
+  font-size: 17px;
+  fill: currentColor;
+  font-weight: 800;
+}
+.statPanel {
+  border: 1px solid #dbe6df;
+  border-radius: 22px;
+  background: white;
+  padding: 14px 6%;
+  margin: 26px auto;
+}
+.statPanel .radar {
+  margin: 0;
+  width: 45%;
+}
+.statPanel b,
+.statPanel a {
+  color: var(--tone);
+  font-weight: bold;
+  font-size: 14px;
+}
+.statPanel h2 {
+  margin: 12px 0 18px;
+}
+.statPanel p {
+  margin: 6px 0 20px;
+}
+@media (max-width: 1000px) and (min-width: 761px) {
+  .profile div {
+    padding: 10px;
+  }
+  .radar text {
+    font-size: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .profiles .profile {
+    display: block;
+  }
+  .profiles .profile img {
+    width: 100%;
+    min-height: 0;
+    height: clamp(160px, 55vw, 310px);
+    object-position: center 40%;
+  }
+  .profiles .profile div {
+    padding: 18px;
+  }
+  .sortLine {
+    flex-wrap: wrap;
+  }
+  .sortLine label {
+    gap: 6px;
+  }
+  .sortLine select {
+    padding: 8px;
+  }
+  .statPanel {
+    display: block;
+    padding: 22px;
+  }
+  .statPanel .radar {
+    width: 100%;
+    margin: 20px auto 0;
+  }
+}

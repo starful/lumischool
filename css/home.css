@@ -1,0 +1,475 @@
+/* 그림책 표지와 정령 선택 */
+.opening,
+.adventures,
+.frontBoard,
+.enroll {
+  overflow: hidden;
+  border: 1px solid #d9e3da;
+  border-radius: 26px;
+  background: white;
+}
+.opening {
+  margin-top: 26px;
+}
+.painting {
+  position: relative;
+  isolation: isolate;
+  background: #123931;
+  color: white;
+}
+.painting > img,
+.painting:after {
+  position: absolute;
+  inset: 0 0 0 auto;
+  height: 100%;
+  width: 72%;
+  object-fit: cover;
+  object-position: 50% 55%;
+  z-index: -2;
+}
+.painting:after {
+  content: '';
+  width: 100%;
+  background:
+    linear-gradient(90deg, #0c312c 7%, #103b34 28%, #103b34da 36%, transparent 65%),
+    linear-gradient(transparent 74%, #07252370);
+  z-index: -1;
+}
+.invitation {
+  padding: 8% 5% 9%;
+}
+.invitation b,
+.titleband b,
+.enroll b {
+  color: #ffde96;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+.invitation h1 {
+  font-size: clamp(40px, 5vw, 68px);
+  margin: 16px 0;
+}
+.invitation p {
+  font-size: clamp(17px, 1.7vw, 21px);
+  line-height: 1.7;
+  color: #f3f5eb;
+  margin: 0 0 32px;
+}
+.begin,
+.cast,
+.pick,
+.pick button,
+.enroll,
+.titleband,
+.caption a:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.begin button,
+.begin .btn,
+.enroll .btn {
+  font-weight: 800;
+  padding: 14px 26px;
+  border-radius: 13px;
+  font-size: 16px;
+}
+.begin button {
+  border: 1px solid #ffffff6b;
+  background: #10393180;
+}
+.begin button:hover {
+  background: white;
+  color: #124738;
+}
+.begin .btn,
+.enroll .btn {
+  background: #ffda86;
+  color: #27382b;
+  padding-inline: 36px;
+  box-shadow: 0 4px 0 #c18c3a;
+}
+.begin .btn:hover,
+.enroll .btn:hover {
+  background: #ffe8af;
+  transform: translateY(-2px);
+}
+.caption {
+  position: absolute;
+  right: 3%;
+  bottom: 6%;
+  border-radius: 26px;
+  background: #102f2be0;
+  backdrop-filter: blur(8px);
+}
+.caption a:not([hidden]) {
+  padding: 10px 18px;
+  font-size: 14px;
+  gap: 12px;
+}
+.caption b,
+.caption a:hover,
+.titleband a:hover {
+  color: #ffdc94;
+}
+.cast,
+.enroll,
+.titleband {
+  justify-content: space-between;
+  padding: 26px 4%;
+}
+.cast a,
+.paths a,
+.row a {
+  display: inline-block;
+  color: #16644d;
+  font-weight: 700;
+  font-size: 14px;
+}
+.cast a {
+  margin-top: 6px;
+}
+.pick {
+  width: 60%;
+  gap: 12px;
+}
+.pick button {
+  flex: 1;
+  justify-content: center;
+  background: #f7f8f3;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 6px;
+  font-weight: 800;
+  font-size: 19px;
+  gap: 10px;
+  text-align: left;
+}
+.pick button:hover {
+  border-color: #c5d8c9;
+}
+.pick img {
+  width: 42%;
+  height: 74px;
+  object-fit: contain;
+}
+.pick small {
+  margin: 1px 0;
+  font-size: 13px;
+}
+.pick [aria-pressed='true'] {
+  background: #fff6df;
+  border-color: #c98f45;
+  color: #694321;
+}
+.pick button:nth-child(2)[aria-pressed='true'] {
+  background: #e2f9ee;
+  color: #18614e;
+  border-color: #398569;
+}
+.pick button:nth-child(3)[aria-pressed='true'] {
+  background: #edf3ff;
+  color: #3d5780;
+  border-color: #6383b9;
+}
+/* 각 플레이 장면에서 영상과 자세한 설명을 따로 선택할 수 있다. */
+.adventures,
+#news,
+#devnotes,
+.enroll {
+  margin-top: 38px;
+}
+.titleband,
+.enroll {
+  background: linear-gradient(110deg, #103d35, #246451);
+  color: white;
+}
+.titleband h2,
+.enroll h2 {
+  font-size: clamp(22px, 2.5vw, 30px);
+  margin-top: 5px;
+}
+.titleband a {
+  white-space: nowrap;
+  font-weight: bold;
+  font-size: 14px;
+}
+.paths,
+.noteCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.paths {
+  padding: 3%;
+}
+.paths article,
+.paths article > div {
+  display: flex;
+  flex-direction: column;
+}
+.paths button {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.paths img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: block;
+  object-fit: cover;
+}
+.paths button:hover img {
+  filter: brightness(0.84);
+}
+.paths span {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  font-size: 13px;
+  background: #0b211ddd;
+  color: white;
+  border-radius: 22px;
+  padding: 5px 12px;
+}
+.paths article > div {
+  flex: 1;
+  padding: 18px 3px 0;
+}
+.paths b {
+  font-size: 13px;
+  color: #267458;
+}
+.paths h3 {
+  margin: 7px 0 0;
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+.paths p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #486156;
+  margin: 8px 0 20px;
+}
+.paths a {
+  margin-top: auto;
+}
+.cast a:hover,
+.paths a:hover,
+.row a:hover {
+  text-decoration: underline;
+}
+.frontBoard {
+  padding: 24px 3%;
+}
+.frontBoard [data-preview] > p {
+  margin: 12px 0 0;
+  color: #607568;
+  font-size: 15px;
+}
+#devnotes .row {
+  margin-bottom: 18px;
+}
+.noteCards .journalRow:not([hidden]) {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  margin: 0;
+}
+.noteCards img {
+  display: block;
+  width: 100%;
+  border-radius: 0;
+  aspect-ratio: 2;
+}
+.noteCards .journalRow > div {
+  padding: 20px;
+}
+.noteCards small {
+  display: inline;
+}
+.enroll {
+  background:
+    linear-gradient(90deg, #0e302dfc, #144b3ba3),
+    url(../assets/forest-battle-scene.webp) center 55% / cover;
+  padding: 4%;
+}
+@media (max-width: 960px) {
+  .cast {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cast > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .pick {
+    width: 100%;
+  }
+  .begin .btn,
+  .begin button {
+    padding: 12px 18px;
+  }
+  .invitation {
+    padding: 6% 4% 12%;
+  }
+  .paths,
+  .noteCards {
+    gap: 14px;
+  }
+  .noteCards .journalRow > div {
+    padding: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .opening {
+    margin-top: 14px;
+  }
+  .painting > img {
+    width: 100%;
+    height: 62%;
+    top: auto;
+    object-position: 50% 55%;
+  }
+  .painting:after {
+    background: linear-gradient(#0e342e 38%, transparent 66%, transparent 80%, #0e342e85);
+  }
+  .invitation {
+    text-align: center;
+    padding: 28px 4% clamp(232px, 65vw, 355px);
+  }
+  .invitation h1 {
+    font-size: clamp(32px, 9.6vw, 48px);
+    margin: 10px 0;
+  }
+  .invitation b {
+    font-size: 11px;
+  }
+  .invitation p {
+    font-size: 16px;
+    line-height: 1.55;
+    margin: 0 0 20px;
+  }
+  .begin {
+    justify-content: center;
+    gap: 10px;
+  }
+  .begin .btn,
+  .begin button {
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+  .caption {
+    bottom: 12px;
+    right: 50%;
+    transform: translateX(50%);
+    white-space: nowrap;
+  }
+  .caption a:not([hidden]) {
+    font-size: 12px;
+    padding: 9px 12px;
+    gap: 6px;
+  }
+  .cast {
+    padding: 18px 4%;
+    gap: 10px;
+  }
+  .cast h2 {
+    font-size: 17px;
+  }
+  .cast a {
+    font-size: 12px;
+    margin: 0;
+  }
+  .pick {
+    gap: 6px;
+  }
+  .pick button {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 15px;
+    text-align: center;
+  }
+  .pick small {
+    font-size: 12px;
+  }
+  .pick img {
+    height: 53px;
+    width: 100%;
+  }
+  .titleband {
+    padding: 20px 5%;
+    align-items: flex-start;
+    position: relative;
+  }
+  .titleband a {
+    position: absolute;
+    right: 5%;
+    top: 24px;
+    font-size: 13px;
+  }
+  .paths,
+  .noteCards {
+    grid-template-columns: 1fr;
+  }
+  .paths {
+    padding: 6%;
+  }
+  .paths article + article {
+    border-top: 1px solid #dfebe2;
+    padding-top: 24px;
+    margin-top: 10px;
+  }
+  .adventures,
+  #news,
+  #devnotes,
+  .enroll {
+    margin-top: 24px;
+  }
+  .noteCards .journalRow:not([hidden]) {
+    display: flex;
+  }
+  .noteCards img {
+    width: 30%;
+    aspect-ratio: 1;
+    align-self: stretch;
+    object-fit: cover;
+  }
+  .noteCards .journalRow > div {
+    padding: 12px 10px 12px 0;
+  }
+  .noteCards .journalRow strong {
+    font-size: 15px;
+  }
+  .noteCards .journalRow small {
+    font-size: 11px;
+  }
+  .enroll {
+    flex-direction: column;
+    text-align: center;
+    padding: 26px 6%;
+  }
+  .frontBoard {
+    padding: 18px 6%;
+  }
+}
+@media (max-width:760px){
+ .painting>img:not(:first-child){height:54%;object-position:center 32%}
+ .painting:after{background:linear-gradient(#0e342e 46%,transparent 61%,transparent 80%,#0e342e85)}
+}
+
+.novelBanner {
+  display:flex; align-items:center; gap:24px; margin-top:28px; padding:20px 4%;
+  border-radius:22px; background:#102c42; color:#fff8e8;
+}
+.novelBanner:hover {color:white;background:#163951}
+.novelBanner img {box-shadow:0 5px 14px #0005;transform:rotate(-5deg)}
+.novelBanner small,.novelBanner b {color:#ffdc96}
+.novelBanner strong {display:block;font:700 25px/1.6 serif}
+.novelBanner b {margin-left:auto;flex:none}
+@media(max-width:650px){
+  .novelBanner {display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:14px}
+  .novelBanner img {grid-row:span 2}
+  .novelBanner b {margin:0}
+}

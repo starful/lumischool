@@ -1,0 +1,172 @@
+/* 개발노트 목록과 본문. 홈 미리보기에도 같은 카드를 사용한다. */
+.journalRow:not([hidden]) {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: white;
+  border: 1px solid #dfe8df;
+  border-radius: 20px;
+  margin: 10px 0;
+  padding: 12px;
+}
+.journalRow:hover {
+  border-color: #589875;
+}
+.journalRow img {
+  width: 140px;
+  aspect-ratio: 1.7;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.journalRow small {
+  display: inline;
+  margin-left: 6px;
+}
+.journalRow strong {
+  display: block;
+  margin-top: 9px;
+  font-size: 18px;
+}
+.journalRow span {
+  margin: 0 14px 0 auto;
+}
+.journal {
+  max-width: 830px;
+  padding-top: 24px;
+}
+.journal article {
+  margin-top: 18px;
+  padding: clamp(20px, 6vw, 66px);
+}
+.journal b {
+  color: #23755a;
+}
+.journal h1 {
+  font-size: clamp(27px, 4vw, 40px);
+  line-height: 1.35;
+  margin: 18px 0 30px;
+}
+.journal .cover {
+  width: 100%;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+.journal .cover.pong {
+  display: block;
+  max-width: 420px;
+  margin: 0 auto 34px;
+}
+.journal p {
+  font-size: 18px;
+  line-height: 1.95;
+  word-break: normal;
+}
+.journal blockquote {
+  border-left: 4px solid #257254;
+  background: #eff6ed;
+  padding: 20px;
+  margin: 28px 0;
+  font-size: 21px;
+  font-weight: bold;
+  line-height: 1.7;
+}
+@media (max-width: 640px) {
+  .journalRow:not([hidden]) {
+    gap: 12px;
+  }
+  .journalRow img {
+    width: 24%;
+    aspect-ratio: 1;
+  }
+  .journalRow span {
+    display: none;
+  }
+  .journalRow strong,
+  .journal footer {
+    font-size: 15px;
+  }
+  .journalRow small {
+    font-size: 11px;
+    margin: 0;
+  }
+  .journal p {
+    font-size: 17px;
+  }
+  .journal blockquote {
+    font-size: 18px;
+  }
+}
+.archive {
+  max-width: 960px;
+}
+.archive h1 {
+  font-size: clamp(30px, 4vw, 42px);
+  margin: 42px 0 22px;
+}
+.journalRow[data-category='devnotes'] em {
+  background: #e3f2e7;
+  color: #206245;
+}
+#devnotes {
+  margin-top: 42px;
+}
+#devnotes .row a {
+  font-size: 15px;
+  font-weight: bold;
+  color: #18614e;
+}
+.noteIndex {
+  max-width: 1140px;
+}
+.noteCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 18px;
+}
+.noteCards .journalRow {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  margin: 0;
+}
+.noteCards .journalRow img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: 50% 58%;
+}
+.noteCards .journalRow div {
+  padding: 20px;
+}
+.noteCards .journalRow span,
+.noteCards .journalRow small:empty {
+  display: none;
+}
+.noteCards .journalRow small:not(:empty) {
+  display: inline;
+  margin-left: 6px;
+}
+.noteCards .journalRow strong {
+  font-size: 18px;
+  line-height: 1.5;
+}
+@media (max-width: 1040px) {
+  .noteCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.journal .byline {
+  margin-bottom: 26px;
+}
+.journal h1 {
+  margin-bottom: 14px;
+}
+@media (max-width: 620px) {
+  .noteCards {
+    grid-template-columns: 1fr;
+  }
+}

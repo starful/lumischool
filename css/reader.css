@@ -1,0 +1,139 @@
+/* 정령별 테마 색상은 sections.css에서 정의한다. */
+.shelf,
+.shelf div,
+.actions,
+.more {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.shelf,
+.more {
+  justify-content: space-between;
+  margin: 22px 0;
+  font-weight: 700;
+}
+.shelf div {
+  border-radius: 24px;
+  background: #e5eee6;
+  padding: 4px;
+  gap: 0;
+}
+.shelf div a {
+  padding: 6px 20px;
+  border-radius: 24px;
+}
+.shelf [aria-current] {
+  background: #18614e;
+  color: white;
+}
+.bio {
+  border-radius: 28px;
+  background: linear-gradient(120deg, var(--tint), #fff);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  align-items: center;
+}
+.bio img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 540px;
+  object-fit: cover;
+}
+.bio > div {
+  padding: clamp(22px, 4vw, 60px);
+}
+.bio h1,
+.bio strong,
+.chapter b {
+  color: var(--tone);
+}
+.bio p {
+  line-height: 1.75;
+  margin: 8px 0 22px;
+}
+.alt {
+  color: var(--tone);
+  background: var(--tint);
+  border: 1px solid currentColor;
+}
+.chapter {
+  max-width: 840px;
+  margin: 32px auto 0;
+  padding: clamp(22px, 5vw, 68px);
+  scroll-margin-top: 18px;
+}
+.chapter h2 {
+  margin: 12px 0 26px;
+  font-size: clamp(24px, 3vw, 34px);
+}
+.chapter img {
+  display: block;
+  width: 100%;
+  border-radius: 18px;
+  margin: 0 auto 28px;
+}
+.pong .chapter img {
+  max-width: 420px;
+}
+.chapter p,
+blockquote {
+  font:
+    19px/2 'AppleMyungjo',
+    'Batang',
+    serif;
+}
+blockquote {
+  margin: 16px 0;
+  padding: 8px 22px;
+  background: var(--tint);
+  border-left: 4px solid var(--tone);
+}
+.end {
+  text-align: center;
+  margin-top: 44px;
+}
+.more {
+  max-width: 840px;
+  margin: 26px auto;
+}
+dialog {
+  width: min(800px, 94%);
+  padding: 50px 14px 14px;
+}
+video {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  border-radius: 10px;
+}
+@media (max-width: 760px) {
+  .shelf,
+  .more {
+    font-size: 14px;
+  }
+  .shelf div a {
+    padding: 5px 11px;
+  }
+  .bio {
+    display: block;
+  }
+  .bio img {
+    height: 64vw;
+    object-position: 50% 40%;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+  .actions .btn {
+    font-size: 14px;
+    padding: 10px 13px;
+  }
+  .chapter p,
+  blockquote {
+    font-size: 17px;
+    line-height: 1.9;
+  }
+}

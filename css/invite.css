@@ -1,0 +1,366 @@
+/* 첫 화면에서 정령 카드와 직접 상호작용한다. */
+.welcome,
+.scene:not([hidden]),
+.tour article:not([hidden]),
+.duel,
+.choose,
+.actions,
+.hand > div,
+.switches,
+.choose > div,
+.duel > div:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.welcome,
+.scene,
+.tour article,
+.duel {
+  border-radius: 26px;
+  overflow: hidden;
+}
+.welcome {
+  background:
+    linear-gradient(90deg, #072a26fa, #123830bc 42%, #12342322),
+    url(../assets/forest-battle-scene.webp) center/cover;
+  color: white;
+  padding: 6% 5%;
+  margin-top: 26px;
+}
+.welcome h1 {
+  font-size: clamp(30px, 3.65vw, 51px);
+  margin: 22px 0;
+}
+.welcome p,
+.scene p,
+.tour p {
+  line-height: 1.8;
+  margin: 10px 0 26px;
+}
+.welcome b,
+.duel b {
+  color: #ffdf98;
+  font-size: 14px;
+}
+.actions {
+  justify-content: flex-start;
+  gap: 22px;
+  font-weight: bold;
+  font-size: 14px;
+}
+.welcome .btn {
+  background: #ffe29e;
+  color: #253725;
+  padding: 14px 28px;
+}
+.welcome button:hover {
+  color: #ffdf98;
+}
+.hand {
+  width: 51%;
+  text-align: center;
+}
+.hand > div {
+  gap: 0;
+  margin: 34px 0 50px;
+}
+.hand > b {
+  background: #102d25cb;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 24px;
+  font-size: 13px;
+}
+.collect {
+  width: 34%;
+  position: relative;
+  aspect-ratio: 0.67;
+  transform: rotate(-10deg);
+  perspective: 850px;
+  transition: translate 0.25s;
+}
+.collect:nth-child(2) {
+  transform: translateY(-12%);
+  z-index: 1;
+}
+.collect:last-child {
+  transform: rotate(10deg);
+}
+.collect:hover,
+.collect:focus-visible {
+  translate: 0 -10px;
+  z-index: 3;
+}
+.collect span {
+  position: absolute;
+  inset: 0;
+  border: 4px solid #fffaea;
+  outline: 1px solid #d5b675;
+  outline-offset: -9px;
+  border-radius: 8%;
+  background: linear-gradient(#ffefc8, #fff9ee);
+  box-shadow: 0 10px 23px #0b201e55;
+  color: #613e24;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: clamp(12px, 1.1vw, 15px);
+  backface-visibility: hidden;
+  transition: transform 0.45s;
+}
+.collect.hwiri span {
+  background: linear-gradient(#b9edda, #fffcea);
+  color: #155d48;
+}
+.collect.mungge span {
+  background: linear-gradient(#cfddff, #fffaff);
+  color: #345587;
+}
+.collect img {
+  width: 87%;
+  height: 58%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 7px #38290c26);
+}
+.collect strong {
+  display: block;
+  font-size: 1.5em;
+  letter-spacing: -0.06em;
+}
+.collect span + span {
+  padding: 10%;
+  transform: rotateY(180deg);
+  gap: 6px;
+}
+.collect[aria-pressed='true'] span:first-child {
+  transform: rotateY(-180deg);
+}
+.collect[aria-pressed='true'] span + span {
+  transform: rotateY(0);
+}
+/* 이야기와 실제 게임 화면 */
+.tour,
+.friends,
+.duel {
+  margin: 52px 0;
+}
+.tour > b,
+.tour article b,
+.scene b,
+.scene strong,
+.tour article button {
+  color: #197459;
+  font-weight: bold;
+  font-size: 14px;
+}
+.tour h2,
+.choose h1 {
+  font-size: clamp(25px, 3vw, 36px);
+  margin: 6px 0 16px;
+}
+.switches,
+.choose > div {
+  justify-content: flex-start;
+  gap: 6px;
+}
+.switches button,
+.choose button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 20px;
+  font-weight: bold;
+  border-radius: 30px;
+  background: #e9eee5;
+}
+.choose button {
+  padding: 6px 17px 6px 8px;
+}
+.choose button img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+.switches button[aria-pressed='true'],
+.choose button[aria-pressed='true'] {
+  background: #18614e;
+  color: white;
+}
+.tour article,
+.scene {
+  margin-top: 20px;
+  background: white;
+  border: 1px solid #dae4d7;
+  gap: 0 !important;
+}
+.tour article img,
+.scene > img {
+  width: 55%;
+  align-self: stretch;
+  object-fit: cover;
+  min-height: 0;
+  aspect-ratio: 16/9;
+}
+.tour article div,
+.scene > div {
+  padding: 4%;
+  flex: 1;
+}
+.tour h3,
+.scene h2 {
+  font-size: clamp(23px, 2.2vw, 30px);
+  margin: 8px 0;
+  letter-spacing: -0.05em;
+}
+.tour p,
+.scene p {
+  color: #486156;
+}
+.scene > img {
+  object-position: center;
+  aspect-ratio: 1.28;
+}
+.scene {
+  background: #fffaf0;
+}
+#hwiri {
+  background: #effbf5;
+}
+#mungge {
+  background: #eff5ff;
+}
+.duel {
+  padding: 4% 6%;
+  background: #153f36;
+  color: white;
+}
+.duel h2 {
+  margin: 10px 0;
+}
+.duel p {
+  margin: 0;
+}
+.duel button {
+  background: #d8eaff;
+  color: #284575;
+  width: 74px;
+  aspect-ratio: 0.76;
+  border-radius: 11px;
+  font-weight: 900;
+  border: 4px solid white;
+}
+.duel button:nth-child(2) {
+  background: #ffded2;
+  color: #8f3728;
+}
+.duel button:last-child {
+  background: #d3f1da;
+  color: #126440;
+}
+.duel button:is(:hover, [aria-pressed='true']) {
+  outline: 3px solid #ffca65;
+  transform: translateY(-6px);
+}
+.showcase .expedition {
+  margin-top: 40px;
+}
+@media (max-width: 920px) {
+  .welcome,
+  .scene:not([hidden]),
+  .tour article:not([hidden]),
+  .choose,
+  .duel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .welcome {
+    padding: 38px 6%;
+    background-image:
+      linear-gradient(#0b332df5, #0b332dbb 45%, #173a3433), url(../assets/forest-battle-scene.webp);
+  }
+  .hand {
+    width: min(94%, 480px);
+    margin: 10px auto 0;
+  }
+  .hand > div {
+    margin: 23px 0 36px;
+  }
+  .tour article img,
+  .scene > img {
+    width: 100%;
+    aspect-ratio: 16/9;
+  }
+  .scene > div,
+  .tour article div,
+  .duel {
+    padding: 6%;
+  }
+  .friends,
+  .tour,
+  .duel {
+    margin: 28px 0;
+  }
+  .duel > div:last-child {
+    justify-content: center;
+  }
+  .choose {
+    gap: 0;
+  }
+}
+@media (max-width: 560px) {
+  .switches button,
+  .choose button {
+    padding: 8px 3px;
+    justify-content: center;
+    flex: 1;
+    font-size: 14px;
+  }
+  .choose button img {
+    width: 32px;
+    height: 32px;
+  }
+  .actions {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .actions .btn {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  .welcome h1 {
+    font-size: 7.4vw;
+    margin: 15px 0;
+  }
+  .welcome p,
+  .scene p,
+  .tour p {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .collect span {
+    font-size: clamp(10px, 2.8vw, 13px);
+    border-width: 2px;
+    outline-offset: -5px;
+  }
+  .collect span + span {
+    line-height: 1.26;
+    padding: 8%;
+  }
+  .collect span + span strong {
+    font-size: 1.12em;
+  }
+  .collect[aria-pressed='true'] {
+    z-index: 4;
+    scale: 1.13;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collect,
+  .collect span {
+    transition: none;
+  }
+}

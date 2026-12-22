@@ -1,0 +1,468 @@
+/* 홈 배너, 게임 소개, 정령 카드, 팬아트와 반응형 배치 */
+.banner {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  margin: 28px 0 24px;
+  background:
+    linear-gradient(90deg, #0b332dec, #163c3399 37%, transparent 68%),
+    url(../assets/forest-battle-scene.webp) center 57% / cover;
+  color: white;
+}
+.copy {
+  padding: 53px 5%;
+}
+.copy b {
+  color: #ffe19b;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+.copy p {
+  margin: 0 0 29px;
+  font-size: 18px;
+}
+.copy .btn {
+  background: #ffdc88;
+  color: #41351a;
+  padding: 13px 22px;
+}
+.copy .btn:hover {
+  background: #ffecbd;
+}
+.group {
+  position: absolute;
+  bottom: 12%;
+  right: 3%;
+  width: 52%;
+  height: 75%;
+  z-index: -1;
+}
+.group img {
+  position: absolute;
+  bottom: 0;
+  width: 30%;
+  filter: drop-shadow(0 9px 6px #33250d50);
+}
+.group img:first-child {
+  bottom: 19%;
+  left: 5%;
+  transform: rotate(-9deg);
+}
+.group img:nth-child(2) {
+  left: 30%;
+  width: 35%;
+  z-index: 1;
+}
+.group img:nth-child(3) {
+  left: 65%;
+  bottom: 10%;
+}
+@media (max-width: 760px) {
+  .banner {
+    margin: 16px 0;
+    background:
+      linear-gradient(#123c35e8, transparent 95%),
+      url(../assets/forest-battle-scene.webp) center/cover;
+  }
+  .copy {
+    text-align: center;
+    padding: 26px 4px 44vw;
+  }
+  .copy p {
+    margin-bottom: 14px;
+  }
+  .copy .btn {
+    padding: 9px 14px;
+    font-size: 14px;
+  }
+  .group {
+    width: 92%;
+    height: 37vw;
+    bottom: 4%;
+    right: 4%;
+  }
+}
+#news {
+  margin-top: 42px;
+}
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+.profile {
+  padding: 23px;
+  background: white;
+  border: 1px solid #dfe8df;
+  border-radius: 20px;
+}
+.profile b,
+.movies b {
+  font-size: 14px;
+  color: #26785d;
+}
+.profile h3 {
+  margin: 7px 0 4px;
+}
+.profile p {
+  font-size: 15px;
+  color: #52665c;
+  margin: 0;
+  line-height: 1.75;
+}
+.pong {
+  --tint: #fff0d7;
+  --tone: #7d532a;
+}
+.hwiri {
+  --tint: #dcf5eb;
+  --tone: #176454;
+}
+.mungge {
+  --tint: #e8efff;
+  --tone: #445f98;
+}
+.profile {
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(white, var(--tint));
+}
+.profile:hover {
+  border-color: var(--tone);
+}
+.profile img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 1.38;
+  object-fit: cover;
+  object-position: 50% 43%;
+}
+.profile div {
+  padding: 22px;
+}
+.profile h3 {
+  font-size: 26px;
+  display: inline;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+.profile p {
+  margin: 5px auto 16px;
+}
+.profile b {
+  color: var(--tone);
+}
+@media (max-width: 980px) {
+  .profile div {
+    padding: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .profiles {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .profile {
+    display: flex;
+    align-items: stretch;
+  }
+  .profile img {
+    width: 39%;
+    aspect-ratio: auto;
+    min-height: 100%;
+    object-fit: cover;
+  }
+  .profile div {
+    padding: 14px 10px;
+  }
+  .profile h3 {
+    font-size: 21px;
+  }
+  .profile p,
+  .profile b {
+    font-size: 13px;
+  }
+}
+.portals,
+.journey,
+#gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.portals a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid #dde6dc;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.portals img {
+  width: 32%;
+  height: 108px;
+  object-fit: cover;
+}
+.portals b {
+  display: block;
+  font-size: 19px;
+}
+.portals span {
+  font-size: 14px;
+  color: #53685e;
+}
+.portals a:hover,
+#gallery a:hover {
+  border-color: #328169;
+}
+.lead {
+  margin: 42px 0 26px;
+}
+.lead h1 {
+  font-size: clamp(32px, 4vw, 46px);
+  margin: 0 0 10px;
+}
+.lead p,
+.world p,
+.journey p {
+  color: #52665c;
+  line-height: 1.8;
+  margin: 0;
+}
+.world {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr;
+  background: #e2f2e8;
+  border-radius: 24px;
+  overflow: hidden;
+  align-items: center;
+}
+.world div,
+.expedition {
+  padding: clamp(24px, 3.5vw, 48px);
+}
+.world img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.world h2,
+.journey h2 {
+  margin: 10px 0;
+}
+.world b,
+.journey b {
+  color: #21765b;
+  font-size: 14px;
+}
+.world .btn {
+  margin-top: 22px;
+}
+.journey {
+  margin: 22px 0;
+}
+.journey section,
+#gallery a {
+  border: 1px solid #dfe7dc;
+  padding: 24px;
+  border-radius: 20px;
+  background: white;
+}
+.journey img {
+  height: 112px;
+  display: block;
+  margin: 0 auto 20px;
+}
+.journey h2 {
+  font-size: 22px;
+}
+.expedition {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background:
+    linear-gradient(90deg, #0a302eea, #123a32bf),
+    url(../assets/forest-battle-scene.webp) center/cover;
+  color: white;
+  border-radius: 22px;
+}
+.expedition p {
+  max-width: 620px;
+  line-height: 1.8;
+  margin: 8px 0 0;
+}
+.expedition .btn {
+  background: #ffe19b;
+  color: #26372e;
+  white-space: nowrap;
+}
+.filmLinks {
+  display: flex;
+  gap: 20px;
+  font-weight: bold;
+  color: #21684f;
+  margin-bottom: 18px;
+}
+.galleryHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+#gallery a {
+  padding: 12px 12px 20px;
+  overflow-wrap: anywhere;
+}
+#gallery a img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+  background: #f4f7f2;
+  border-radius: 12px;
+}
+#gallery strong,
+#gallery small {
+  display: block;
+  margin: 8px 6px 0;
+}
+.firstArt {
+  text-align: center;
+  padding: 55px 12px;
+  background: #e8f2ec;
+  grid-column: 1/-1;
+  border-radius: 22px;
+}
+.firstArt img {
+  height: 138px;
+  margin-bottom: 16px;
+}
+[data-gallery] .press:empty {
+  display: none;
+}
+[data-gallery] .press article {
+  margin-bottom: 16px;
+}
+[data-gallery] select[hidden] {
+  display: none;
+}
+@media (max-width: 1060px) {
+  header .bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+  header #mainNav {
+    width: 100%;
+    order: 3;
+    justify-content: space-between;
+    padding: 16px 0 5px;
+  }
+  .journey,
+  #gallery,
+  .portals {
+    gap: 12px;
+  }
+  .portals a {
+    gap: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .menuSwitch {
+    display: block;
+    margin-left: 12px;
+    width: 36px;
+    height: 36px;
+    background: #e6f1e9;
+    border-radius: 10px;
+    font-size: 20px;
+  }
+  header .play {
+    margin-left: auto;
+  }
+  header #mainNav {
+    display: none;
+  }
+  header #mainNav.expanded {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  header #mainNav a {
+    padding: 12px 8px;
+  }
+  .portals,
+  .journey,
+  .world {
+    grid-template-columns: 1fr;
+  }
+  .world img {
+    order: -1;
+    height: 46vw;
+  }
+  .portals img {
+    height: 76px;
+  }
+  .portals a {
+    gap: 18px;
+  }
+  .lead {
+    margin: 28px 0 18px;
+  }
+  .expedition {
+    display: block;
+  }
+  .expedition .btn {
+    margin-top: 18px;
+  }
+  #gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 380px) {
+  header .logo {
+    font-size: 16px;
+    gap: 4px;
+  }
+  header .play {
+    padding: 8px;
+  }
+  header .play svg {
+    display: none;
+  }
+  .menuSwitch {
+    margin-left: 6px;
+  }
+}
+
+/* 홈의 두 바로가기와 게임 소개의 주제별 영상 */
+@media (min-width: 761px) {
+  .portals {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.filmLinks {
+  flex-wrap: wrap;
+}
+.gameBlock,
+#story,
+#start {
+  margin-top: 36px;
+}
+.gameBlock > p {
+  color: #52665c;
+  line-height: 1.8;
+}
+.gameBlock .movies p {
+  line-height: 1.75;
+}
+#news [data-preview] p {
+  padding: 25px 0;
+  color: #607568;
+  border-block: 1px solid #dae4dc;
+  text-align: center;
+}
