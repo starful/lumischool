@@ -1,0 +1,42 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'docker-pull'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - 'docker pull us-central1-docker.pkg.dev/$PROJECT_ID/lumischool-repo/lumischool:latest || exit 0'
+
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'docker-build'
+    args:
+      - 'build'
+      - '-t'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/lumischool-repo/lumischool:latest'
+      - '--cache-from'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/lumischool-repo/lumischool:latest'
+      - '.'
+    waitFor: ['docker-pull']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'docker-push'
+    args:
+      - 'push'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/lumischool-repo/lumischool:latest'
+    waitFor: ['docker-build']
+
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    id: 'deploy'
+    entrypoint: 'gcloud'
+    args:
+      - 'run'
+      - 'deploy'
+      - 'lumischool'
+      - '--image=us-central1-docker.pkg.dev/$PROJECT_ID/lumischool-repo/lumischool:latest'
+      - '--region=us-central1'
+      - '--platform=managed'
+      - '--port=8080'
+      - '--allow-unauthenticated'
+    waitFor: ['docker-push']
+
+images:
+  - 'us-central1-docker.pkg.dev/$PROJECT_ID/lumischool-repo/lumischool:latest'

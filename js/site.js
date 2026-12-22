@@ -10,9 +10,10 @@ window.Lumina = (() => {
     fanart: '팬아트',
   }
   const spirits = { pong: '퐁', hwiri: '휘리', mungge: '뭉게' }
-  const gameUrl = ['localhost', '127.0.0.1'].includes(location.hostname)
-    ? 'http://localhost:8000/'
-    : 'https://starful.github.io/lumischool_game/'
+  // 게임은 개발 중이며 스팀 출시 전이다. 공개 홈페이지에서는 게임 시작 버튼을 숨긴다.
+  // 로컬에서 열 때만 버튼을 보이고 로컬 게임으로 연결한다.
+  const localGame = ['localhost', '127.0.0.1', ''].includes(location.hostname)
+  const gameUrl = 'http://localhost:8000/'
   const section = document.body.dataset.section
   const page = location.pathname.split('/').pop() || 'index.html'
   const $ = (selector) => document.querySelector(selector)
@@ -48,7 +49,7 @@ window.Lumina = (() => {
 <option value="ja" lang="ja">日本語</option>
 <option value="zh-CN" lang="zh-CN">简体中文</option>
 </select></label></div>
-<a class="btn play" href="${gameUrl}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 5h8q4 0 5 6l1 6q0 5-6-1H8q-6 6-6 1l1-6q1-6 5-6Z M6 11h4M8 9v4m7-1h.2m2-2h.2"/></svg>게임 시작</a>
+<a class="btn play" href="${gameUrl}"${localGame ? '' : ' hidden'}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 5h8q4 0 5 6l1 6q0 5-6-1H8q-6 6-6 1l1-6q1-6 5-6Z M6 11h4M8 9v4m7-1h.2m2-2h.2"/></svg>게임 시작</a>
 <button type="button" class="menuSwitch" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mainNav">☰</button></div>`
     const nav = $('#mainNav')
     navigation(nav, menu, section)
@@ -73,7 +74,10 @@ window.Lumina = (() => {
     })
     matchMedia('(max-width: 760px), (max-height: 500px) and (pointer: coarse)').addEventListener?.('change', () => setOpen(false))
     followScroll(header)
-    document.querySelectorAll('a.play').forEach((a) => (a.href = gameUrl))
+    document.querySelectorAll('a.play').forEach((a) => {
+      a.href = gameUrl
+      a.hidden = !localGame
+    })
     const shelf = $('.shelf div')
     if (shelf) navigation(shelf, spirits, page.replace('.html', ''))
   }

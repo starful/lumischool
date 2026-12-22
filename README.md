@@ -24,6 +24,18 @@
 
 커뮤니티와 팬아트는 브라우저 저장소 `lumina.posts.v1`을 공유합니다. 글 한 건은 분류, 제목, 본문, 밀리초 단위 작성 시각, 선택 이미지 순서의 배열입니다. 작성 시각은 글 주소의 ID로도 쓰입니다. 다른 브라우저, 도메인, 포트에서는 저장소가 달라집니다. 조회수는 집계하지 않습니다.
 
+## Cloud Run 배포
+
+홈페이지는 Cloud Run 서비스 `lumischool`(프로젝트 `starful-258005`, 리전 `us-central1`)에서 제공한다. 공개 주소는 https://lumischool.net/ 이고, Cloud Run 주소는 https://lumischool-350108786002.us-central1.run.app 이다. `lumischool.net`은 이 서비스에 도메인 매핑으로 연결되어 있다.
+
+`Dockerfile`과 `nginx.conf`로 nginx 정적 이미지를 만들고, `cloudbuild.yaml`이 이미지를 올려 배포한다. 홈페이지 폴더에서 다시 배포한다.
+
+```sh
+gcloud builds submit --project starful-258005 --config=cloudbuild.yaml .
+```
+
+`.gcloudignore`와 `.dockerignore`는 개발용 `storyboard/`, `tools/`, `README.md`를 배포에서 뺀다. `nginx.conf`도 `/storyboard/` 요청에 404를 반환한다.
+
 ## 변경 후 확인
 
 홈페이지 폴더에서 `node tools/verify.cjs`를 실행합니다. 이 검사는 정적 파일 경로와 스크립트 문법을 확인합니다. 브라우저에서는 모바일 메뉴, 목록과 상세 글 이동, 1화 공개 범위, 영상 재생과 닫기, 임시 글과 팬아트 저장을 따로 확인합니다.

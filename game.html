@@ -10,14 +10,14 @@
     <link rel="stylesheet" href="css/language.css" />
     <script defer src="js/translations.js"></script>
     <script defer src="js/language.js"></script>
-    <script defer src="js/site.js?v=device"></script>
+    <script defer src="js/site.js?v=hide-play"></script>
     <link rel="stylesheet" href="css/movies.css" />
     <script defer src="js/video.js?v=device"></script>
     <link rel="stylesheet" href="css/invite.css" />
     <script defer src="js/invite.js?v=language"></script>
     <link rel="stylesheet" href="css/campus.css" />
     <script defer src="js/campus.js?v=device"></script>
-    <link rel="stylesheet" href="css/device.css" />
+    <link rel="stylesheet" href="css/device.css?v=hide-play" />
   </head>
   <body data-section="game">
     <header></header>
@@ -38,7 +38,7 @@
             셋이서 먼지구름을 날려 버릴까요?
           </p>
           <div class="actions">
-            <a class="btn play" href="http://localhost:8000/">게임 시작　→</a>
+            <a class="btn play" href="http://localhost:8000/" hidden>게임 시작　→</a>
             <button data-video="videos/school_teaser.mp4" data-title="루미나 정령학교">
               ▶　30초 예고편
             </button>
@@ -741,7 +741,7 @@
             다음에도 같은 브라우저와 게임 주소로 접속하세요.
           </p>
         </div>
-        <a class="btn play" href="http://localhost:8000/">게임 시작　→</a>
+        <a class="btn play" href="http://localhost:8000/" hidden>게임 시작　→</a>
       </section>
       <footer></footer>
     </main>

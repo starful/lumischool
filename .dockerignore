@@ -1,0 +1,17 @@
+.git
+.gitignore
+.DS_Store
+**/.DS_Store
+
+# 개발용 스토리보드: 로컬 전용, 공개 배포에서 제외
+storyboard/
+
+tools/
+README.md
+*.log
+.env
+.env.*
+Dockerfile
+.dockerignore
+.gcloudignore
+cloudbuild.yaml

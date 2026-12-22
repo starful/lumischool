@@ -1,6 +1,8 @@
 /* 휴대폰·태블릿 공통 화면. 모든 쪽에서 가장 마지막에 불러온다.
    compact(휴대폰): 폭 760px 이하 또는 눕힌 휴대폰 / touch: 폭 1060px 이하 또는 손가락으로 쓰는 기기 */
 .headMenu {display:contents}
+/* 스팀 출시 전 공개 화면에서 숨긴 게임 시작 버튼. .btn의 display보다 우선한다. */
+a.play[hidden] {display:none !important}
 .dots {display:none}
 .swipe:has(+ .dots:last-child) {margin-bottom:0}
 html {-webkit-text-size-adjust:100%;text-size-adjust:100%}
