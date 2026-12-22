@@ -1,11 +1,12 @@
 // Korean source → English, Japanese, Simplified Chinese. Public chapter 1 only.
 window.LuminaCopy = {
+  "지금 열심히 만들고 있어요. 스팀에서 만날 수 있어요.": ["We’re hard at work on the game. It’s coming to Steam.", "ただいま鋭意制作中です。Steamでお会いしましょう。", "我们正在用心制作游戏。Steam 上见！"],
   "소설": ["Novel", "小説", "小说"],
   "열한 번째 출석": ["The Eleventh Answer", "十一番目の返事", "第十一个应答"],
   "열한 번째 출석 · 루미나 정령학교": ["The Eleventh Answer · Lumina Spirit School", "十一番目の返事 · ルミナ精霊学校", "第十一个应答 · 露米娜精灵学校"],
   "한국어 원문": ["Korean text", "韓国語原文", "韩语原文"],
   "열 명의 이름을 불렀는데, 대답은 열한 번 들렸다.": ["Ten names were called. Eleven voices answered.", "十人の名前を呼んだのに、返事は十一回聞こえた。", "点了十个名字，却听到了十一声回答。"],
-  "소설 읽기　→": ["Read the novel →", "小説を読む →", "阅读小说 →"],
+  "소설 읽기 →": ["Read the novel →", "小説を読む →", "阅读小说 →"],
   "처음부터 읽기": ["Start reading", "最初から読む", "从头阅读"],
   "이어 읽기": ["Continue reading", "続きから読む", "继续阅读"],
   "소설 목차": ["Contents", "小説の目次", "小说目录"],

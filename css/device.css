@@ -37,9 +37,11 @@ a,button,select,label {-webkit-tap-highlight-color:#18614e22;touch-action:manipu
   .journalRow small {font-size:13px}
 
   /* 게임 소개 목차: 한 줄로 두고 옆으로 민다 */
+  /* 스크롤바를 제외한 본문 폭을 목차의 기준으로 쓴다. */
+  body[data-section=game] {container-type:inline-size}
   .mapbar {
     display:flex;justify-content:flex-start;gap:4px;top:var(--head,0px);transition:top .22s ease;
-    width:100vw;margin-inline:calc(50% - 50vw);padding:7px max(4vw,calc(50vw - 570px));
+    width:100cqw;margin-inline:calc(50% - 50cqw);padding:7px max(4vw,calc(50vw - 570px));
     overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;box-shadow:0 5px 12px #1f3d3510;
   }
   .mapbar::-webkit-scrollbar {display:none}
