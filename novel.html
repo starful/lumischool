@@ -2,17 +2,20 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>열한 번째 출석 · 루미나 정령학교</title>
 
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/sections.css" />
-    <link rel="stylesheet" href="css/novel.css" />
+    <link rel="stylesheet" href="css/novel.css?v=book" />
+    <link rel="stylesheet" href="css/pages.css?v=book" />
     <link rel="stylesheet" href="css/language.css" />
-    <script defer src="js/translations.js"></script>
+    <script defer src="js/translations.js?v=book"></script>
     <script defer src="js/language.js"></script>
-    <script defer src="js/site.js?v=language"></script>
-    <script defer src="js/novel.js"></script>
+    <script defer src="js/site.js?v=device"></script>
+    <script defer src="js/novel.js?v=book"></script>
+    <script defer src="js/pages.js?v=book"></script>
+    <link rel="stylesheet" href="css/device.css" />
   </head>
   <body data-section="novel">
     <header></header>
@@ -36,6 +39,7 @@
         <button type="button" id="smaller" aria-label="글자 작게">A−</button>
         <button type="button" id="larger" aria-label="글자 크게">A+</button>
         <button type="button" id="night" aria-label="야간 모드" aria-pressed="false">☾</button>
+        <button type="button" id="asBook" aria-label="책으로 읽기">📖</button>
       </div>
       <article id="novel" lang="ko" translate="no">
         <section id="c1">

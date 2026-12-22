@@ -1,0 +1,230 @@
+/* 휴대폰·태블릿 공통 화면. 모든 쪽에서 가장 마지막에 불러온다.
+   compact(휴대폰): 폭 760px 이하 또는 눕힌 휴대폰 / touch: 폭 1060px 이하 또는 손가락으로 쓰는 기기 */
+.headMenu {display:contents}
+.dots {display:none}
+.swipe:has(+ .dots:last-child) {margin-bottom:0}
+html {-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html:has(dialog[open]) {overflow:hidden}
+a,button,select,label {-webkit-tap-highlight-color:#18614e22;touch-action:manipulation}
+:focus-visible {outline:3px solid #dda743;outline-offset:2px}
+
+/* ── 손가락으로 쓰는 기기 전체 ── */
+@media (max-width:1060px), (pointer:coarse) {
+  header {position:sticky;top:0;z-index:30;transition:transform .22s ease}
+  header.tucked {transform:translateY(-101%)}
+  body[data-section=novel] header {position:static}
+  header #mainNav a {padding:11px 4px}
+  header .languageBox select {font-size:16px}
+  .btn {min-height:46px;align-items:center}
+  input,textarea,select {font-size:16px}
+  footer a,.row>a,.cast a,.titleband a,.paths article a,.shortcut,.shelf>a,.more>a,.statPanel a,.journal>a,.backList a,.forumTabs a,.findPost a,.emptyList a,.filmLinks a {
+    display:inline-flex;align-items:center;min-height:44px;
+  }
+  footer {padding:22px 0 calc(28px + env(safe-area-inset-bottom))}
+  .actions>button,.tour article button,.userText button {min-height:46px;padding:0 6px}
+  .shelf div a {display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:52px}
+  .lab select,.sortLine select {min-height:46px}
+  .pager a {min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .findPost input {min-height:46px}
+  #close {width:44px;height:44px;right:8px;top:8px;z-index:3;font-size:24px}
+  .tour article button {
+    display:inline-flex;align-items:center;justify-content:center;padding:0 20px;
+    border:1px solid #b9d3c5;border-radius:13px;background:white;
+  }
+  .paths p {margin-bottom:8px}
+  .journalRow small {font-size:13px}
+
+  /* 게임 소개 목차: 한 줄로 두고 옆으로 민다 */
+  .mapbar {
+    display:flex;justify-content:flex-start;gap:4px;top:var(--head,0px);transition:top .22s ease;
+    width:100vw;margin-inline:calc(50% - 50vw);padding:7px max(4vw,calc(50vw - 570px));
+    overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;box-shadow:0 5px 12px #1f3d3510;
+  }
+  .mapbar::-webkit-scrollbar {display:none}
+  .mapbar a {flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-size:15px;font-weight:600;border-radius:22px}
+  .lesson,#start {scroll-margin-top:74px}
+  #compare,#friends,.chapter {scroll-margin-top:20px}
+}
+
+/* 누르는 느낌. 손가락에는 마우스용 떠오름 효과를 남기지 않는다. */
+@media (hover:none) {
+  .collect:hover {translate:none}
+  .sample div button:hover {translate:none}
+  .duel button:hover:not([aria-pressed=true]) {outline:0;transform:none}
+  .begin .btn:hover,.enroll .btn:hover {transform:none}
+  :is(.btn,.pick button,.duel button,.choose button,.sample div button,.portals a,.journalRow,.novelBanner,.mapbar a,.watchNow,.readStory,.paths button,.tour article button):active {
+    filter:brightness(.94);scale:.98;
+  }
+}
+
+/* ── 태블릿 ── */
+@media (min-width:761px) and (max-width:1060px) {
+  .bio {display:block}
+  .bio img {height:min(46vw,430px);max-height:none;object-position:50% 42%}
+  .tour article:not([hidden]),#raids .tour:nth-of-type(even) article {flex-direction:row;align-items:stretch}
+  #raids .tour:nth-of-type(even) article {flex-direction:row-reverse}
+  .tour article img {width:50%;aspect-ratio:auto;min-height:290px}
+  .tour article div {padding:26px;align-self:center}
+  .journal p {font-size:18px}
+}
+@media (min-width:761px) and (max-width:920px) {
+  .choose {align-items:flex-start}
+  .scene>img {border-radius:24px 24px 0 0}
+  .scene>div:first-of-type {border-radius:0 0 24px 24px}
+  .switches button,.choose button {min-height:54px}
+}
+
+/* ── 휴대폰 상단: 한 줄, 나머지는 메뉴 안으로 ── */
+@media (max-width:760px), (max-height:500px) and (pointer:coarse) {
+  header .bar {
+    display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;height:58px;padding:0;
+    align-items:center;position:static;
+  }
+  header .logo {grid-column:1;grid-row:1;font-size:18px;gap:7px;min-height:44px;white-space:nowrap}
+  header .logo img {width:36px}
+  header .play {grid-column:2;grid-row:1;margin:0;min-height:42px;padding:0 13px;font-size:14px;white-space:nowrap}
+  header .play svg {display:none}
+  header .menuSwitch {
+    display:grid;place-items:center;grid-column:3;grid-row:1;width:44px;height:44px;margin:0;
+    background:#e6f1e9;border-radius:12px;font-size:21px;line-height:1;
+  }
+  header .headMenu {
+    display:block;position:absolute;left:0;right:0;top:100%;background:white;color:#203d35;
+    padding:8px 4% 18px;border-radius:0 0 22px 22px;box-shadow:0 18px 30px #0f2b2430;
+    max-height:calc(100vh - 58px);max-height:calc(100dvh - 58px);overflow:auto;overscroll-behavior:contain;
+    visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .18s,transform .18s,visibility .18s;
+  }
+  header.open .headMenu {visibility:visible;opacity:1;transform:none}
+  header.open::before {content:'';position:absolute;top:100%;left:0;right:0;height:100vh;background:#10281f8c}
+  html:has(header.open) {overflow:hidden}
+  header #mainNav,header #mainNav.expanded {
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 0 10px;width:auto;font-size:16px;white-space:normal;
+  }
+  header #mainNav a {display:flex;align-items:center;min-height:52px;padding:6px 16px;border-radius:14px;background:#f4f7f2}
+  header #mainNav a[aria-current] {background:#18614e;color:white;text-decoration:none}
+  header #mainNav a:last-child:nth-child(odd) {grid-column:1/-1}
+  header label.languageBox {display:flex;justify-self:stretch;width:100%;margin:0;min-height:52px;border-radius:14px;padding:0 16px;gap:10px}
+  header .languageBox select {flex:1;min-height:50px}
+  body.bookDark header .headMenu {background:var(--paper);color:var(--ink);border:1px solid var(--rule)}
+  body.bookDark header #mainNav a {background:#ffffff12}
+  body.bookDark header #mainNav a[aria-current] {background:var(--accent);color:#1d2a30}
+}
+
+/* ── 휴대폰 본문 ── */
+@media (max-width:760px) {
+  .wrap {width:calc(100% - 32px)}
+  .btn {padding-inline:20px}
+  .actions .btn,.begin .btn,.begin button {min-height:48px;font-size:15px}
+  .begin button {padding-inline:16px}
+  .actions>button {font-size:15px}
+  .cast a,.titleband a {font-size:14px}
+  .cast>div:first-child {flex-wrap:wrap;gap:0 12px}
+  .titleband a {top:10px}
+  .pick small,.caption a:not([hidden]) {font-size:13px}
+  .caption a:not([hidden]) {min-height:44px}
+  .invitation b,.noteCards .journalRow small,.journalRow small {font-size:12px}
+  .novelBanner small {font-size:13px}
+  .novelBanner {word-break:keep-all;text-wrap:pretty}
+  .tour p,.scene p,.welcome p,.profile p,.teaser p,.movies p {font-size:15px}
+  .tour article div,.scene>div {padding:20px}
+  .tour article button {width:100%;font-size:15px}
+  .lab {padding:20px}
+  .lab label {margin:14px 0 0;display:block}
+  .lab select {width:100%}
+  .sample {padding:26px 14px}
+  .sample div button:disabled {font-size:12px}
+  .collect span {font-size:clamp(11px,3vw,13px)}
+  .duel button {width:88px}
+  .switches button,.choose button {min-height:50px;font-size:15px}
+  .scene>img {border-radius:20px 20px 0 0}
+  .scene>div:first-of-type {border-radius:0 0 20px 20px}
+  .postTable tr td:nth-child(n) {font-size:13px}
+  .postTable tr td:nth-child(3) {font-size:16px}
+  .postTable td:nth-child(3) a {font-size:16px;padding:6px 0;min-height:44px;display:flex;align-items:center}
+  .forumTabs {overflow-x:auto;scrollbar-width:none}
+  .forumTabs a {font-size:15px;padding:0 15px;flex:none}
+  .forum h1,.archive h1,.lead h1 {margin:26px 0 12px}
+  .galleryHead .btn {width:100%}
+  .expedition .btn,.enroll .btn {width:100%}
+  .journal footer {gap:6px 14px;flex-wrap:wrap}
+  .more {flex-wrap:wrap;gap:0 14px}
+  .part {text-wrap:pretty}
+  html:lang(ko) :is(.journal p,.journal blockquote,.copytext) {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+  html:not(:lang(ko)) .collect span:first-child {line-height:1.2;font-size:clamp(10px,2.8vw,13px)}
+}
+
+/* ── 휴대폰: 세로로 길게 쌓이던 설명을 옆으로 넘기는 카드로 ── */
+@media (max-width:700px) {
+  .swipe:not([hidden]) {
+    --side:16px;
+    display:flex;align-items:stretch;gap:12px;grid-template-columns:none;
+    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin-inline:calc(-1 * var(--side));padding-inline:var(--side);scroll-padding-inline:var(--side);
+  }
+  .swipe::-webkit-scrollbar {display:none}
+  :is(.lesson,.part) .swipe:not([hidden]) {--side:var(--inset)}
+  .swipe>* {flex:0 0 86%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+  :is(.lesson,.part) .leaves.swipe {margin-top:22px;margin-bottom:0;gap:12px}
+  :is(.lesson,.part) .leaves.swipe>div,:is(.lesson,.part) .leaves.swipe>div+div {
+    margin:0;padding:20px;border:1px solid #dfe8e0;border-radius:18px;background:#f7f9f5;
+  }
+  .leaves.swipe img,.keepsake .leaves.swipe img,.part:nth-child(2) .leaves.swipe img {
+    float:none;width:100%;height:150px;margin:0 0 14px;padding:0;background:none;border-radius:10px;
+  }
+  .leaves.swipe p {line-height:1.75}
+  .paths.swipe {padding-block:18px;--side:18px;margin-inline:0}
+  .paths.swipe article,.paths.swipe article+article {border:0;margin:0;padding:0}
+  .profiles.swipe .profile {display:block}
+  .profiles.swipe .radar {max-width:290px}
+  .dots {display:flex;justify-content:center;margin:2px 0 0}
+  .dots button {width:36px;height:40px;display:grid;place-items:center}
+  .dots button::before {content:'';width:8px;height:8px;border-radius:8px;background:#b9cdc1;transition:width .2s,background .2s}
+  .dots button[aria-current]::before {width:24px;background:#18614e}
+  .paths+.dots {margin:-10px 0 8px}
+  :is(.lesson,.part) .dots+* {margin-top:14px}
+  .lesson>.dots:last-child,.part>.dots:last-child {margin-bottom:-14px}
+}
+
+/* 아주 좁은 휴대폰 */
+@media (max-width:350px) {
+  header .logo {font-size:16px}
+  header .logo img {width:30px}
+  header .play {padding:0 10px}
+  .begin {flex-wrap:wrap}
+  html:not(:lang(ko)) header .logo {font-size:13.5px;letter-spacing:-.8px;gap:4px}
+  html:not(:lang(ko)) header .logo img {width:26px}
+  html:not(:lang(ko)) header .play {padding:0 8px;font-size:13px}
+}
+
+/* 눕힌 휴대폰: 세로 공간을 아낀다 */
+@media (max-height:500px) and (pointer:coarse) {
+  header .bar {height:52px}
+  header #mainNav,header #mainNav.expanded {grid-template-columns:repeat(4,1fr)}
+  header #mainNav a:last-child:nth-child(odd) {grid-column:auto}
+  .opening,.welcome {margin-top:14px}
+}
+
+/* ── 대화상자: 영상은 화면 가득, 글쓰기는 아래에서 올라오는 창 ── */
+dialog {max-height:calc(100dvh - 24px);overscroll-behavior:contain}
+@media (max-width:760px), (max-height:500px) and (pointer:coarse) {
+  dialog[open]:has(video) {
+    width:100%;max-width:100%;height:100%;max-height:100dvh;margin:0;border:0;border-radius:0;
+    background:#0c1d18;color:white;padding:0;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  dialog[open]:has(video) h2 {position:absolute;top:16px;left:18px;right:64px;margin:0;font-size:17px}
+  dialog[open]:has(video) video {width:100%;max-height:100dvh;border-radius:0}
+  dialog:has(video) #close {background:#ffffffe8;color:#173d35}
+  dialog:has(form) {
+    width:100%;max-width:100%;margin:auto 0 0;max-height:92dvh;border:0;border-radius:24px 24px 0 0;
+    padding:24px 20px calc(20px + env(safe-area-inset-bottom));
+  }
+  dialog form .btn {width:100%;min-height:50px;position:sticky;bottom:0}
+  dialog textarea {min-height:150px}
+}
+@media (max-height:500px) and (pointer:coarse) {
+  dialog[open]:has(video) h2 {display:none}
+}
+@media (prefers-reduced-motion:reduce) {
+  header,.mapbar,header .headMenu,.dots button::before {transition:none!important}
+}

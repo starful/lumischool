@@ -40,6 +40,47 @@ main a:not(.btn):hover,main button:hover {color:var(--accent)}
   #contents ol {grid-template-columns:1fr}
   .bookTools select {flex:1}
 }
+body.bookDark header {background:var(--paper);border-color:var(--rule);color:var(--ink)}
+body.bookDark header #mainNav [aria-current] {color:var(--accent)}
+.bookTools {z-index:2}
+.bookTools::after {
+  content:'';position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--accent);
+  transform:scaleX(var(--read,0));transform-origin:left;
+}
+
+/* 휴대폰과 태블릿에서 읽기 */
+@media (max-width:650px), (pointer:coarse) {
+  .bookTools {
+    padding:6px max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left));
+    padding-top:max(6px,env(safe-area-inset-top));transition:transform .2s;
+  }
+  .bookTools.away {transform:translateY(-105%)}
+  .bookTools select,.bookTools button {height:44px}
+  .bookTools button {width:46px;flex:none}
+  #contents a {padding:14px 0}
+  #novel {
+    line-height:1.9;text-wrap:pretty;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+    width:min(100% - 44px - env(safe-area-inset-left) - env(safe-area-inset-right),31em);
+  }
+  .bookEnd a {display:inline-block;padding:12px 20px}
+  .bookEnd {padding-bottom:env(safe-area-inset-bottom)}
+}
+@media (max-width:650px) {
+  .bookIntro {gap:18px;padding:28px 0}
+  .bookIntro p {font-size:17px;margin:14px 0 22px}
+  .bookIntro .btn,#resume:not([hidden]) {display:flex;justify-content:center;width:min(280px,80vw);margin:0 auto;min-height:48px;align-items:center}
+  #resume:not([hidden]) {margin-top:10px;border:1px solid var(--rule);border-radius:13px;text-decoration:none;font-weight:bold}
+  #contents {margin-bottom:36px}
+  #novel h2 {margin:1em 0 1.6em}
+  #novel section {padding-top:1.4em}
+  .pause {margin:1.9em 0}
+}
+@media (max-width:360px) {
+  #novel {width:calc(100% - 34px)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .bookTools {transition:none}
+}
 @media print {
   header,.bookTools,footer,.bookEnd,.bookIntro a {display:none!important}
   #novel section {break-before:page}

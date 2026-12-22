@@ -68,7 +68,8 @@
   const sections = links.map((a) => document.querySelector(a.hash))
   let current
   function mark() {
-    const line = bar.offsetHeight + 32
+    const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head')) || 0
+    const line = head + bar.offsetHeight + 32
     const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
     const active = bottom
       ? links.length - 1
@@ -81,6 +82,11 @@
     links.forEach((a, i) =>
       i === active ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'),
     )
+    // 목차가 옆으로 밀리는 화면에서는 현재 단원을 가운데로 가져온다.
+    if (bar.scrollWidth > bar.clientWidth) {
+      const a = links[Math.max(0, active)]
+      bar.scrollTo({ left: active < 0 ? 0 : a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' })
+    }
   }
   window.addEventListener('scroll', mark, { passive: true })
   window.addEventListener('resize', mark)

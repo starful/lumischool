@@ -24,6 +24,7 @@
   }
   picker.onchange = () => {
     const id = picker.value
+    picker.blur()
     if (location.hash === '#' + id) document.getElementById(id).scrollIntoView()
     else location.hash = '#' + id
   }
@@ -47,6 +48,7 @@
     return lines[low - 1]
   }
   function remember() {
+    if (window.LuminaNovel?.reading?.()) return
     const point = current()
     if (!point) return
     picker.value = point.closest('section').id
@@ -55,17 +57,37 @@
     bookmark(point.id)
     save()
   }
-  let timer
+  // 작은 화면에서는 내려 읽는 동안 도구 막대를 숨기고, 조금 올리면 다시 보여 준다.
+  const tools = $('.bookTools')
+  let timer, frame = 0, lastY = scrollY
+  function follow() {
+    frame = 0
+    const y = Math.max(0, scrollY), box = book.getBoundingClientRect()
+    const read = (innerHeight - box.top) / box.height
+    tools.style.setProperty('--read', Math.min(1, Math.max(0, read)))
+    if (box.top > 0 || y < lastY - 6) tools.classList.remove('away')
+    else if (y > lastY + 6 && document.activeElement !== picker) tools.classList.add('away')
+    if (Math.abs(y - lastY) > 6) lastY = y
+  }
   addEventListener('scroll', () => {
     clearTimeout(timer)
     timer = setTimeout(remember, 160)
+    if (!frame) frame = requestAnimationFrame(follow)
   }, {passive:true})
+  tools.addEventListener('focusin', () => tools.classList.remove('away'))
   addEventListener('pagehide', remember)
   addEventListener('pageshow', remember)
 
+  // 글자 크기를 직접 고르기 전에는 기기에 맞는 크기를 쓴다.
+  // 예전에는 기본값 19도 저장했으므로, 19는 직접 고른 값으로 보지 않는다.
+  if (settings.size === 19 && !settings.sized) delete settings.size
+  const phone = matchMedia('(max-width:650px), (max-height:500px) and (pointer:coarse)')
+  const tablet = matchMedia('(min-width:651px) and (min-height:501px) and (pointer:coarse)')
+  const fitted = () => phone.matches ? 18 : tablet.matches ? 21 : 19
+  const sizeNow = () => Math.min(30, Math.max(15, Number(settings.size) || fitted()))
+  for (const query of [phone, tablet]) query.addEventListener?.('change', () => apply())
   function apply() {
-    const size = Math.min(30, Math.max(15, Number(settings.size) || 19))
-    settings.size = size
+    const size = sizeNow()
     book.style.fontSize = size + 'px'
     $('#smaller').disabled = size === 15
     $('#larger').disabled = size === 30
@@ -76,7 +98,8 @@
   function resize(step) {
     const point = current()
     const top = point?.getBoundingClientRect().top
-    settings.size += step
+    settings.size = sizeNow() + step
+    settings.sized = true
     apply()
     if (point) scrollBy(0, point.getBoundingClientRect().top - top)
     save()
@@ -89,4 +112,5 @@
     save()
   }
   apply()
+  window.LuminaNovel = { settings, save, sizeNow, bookmark, apply, current, touch: () => phone.matches || tablet.matches }
 })()
